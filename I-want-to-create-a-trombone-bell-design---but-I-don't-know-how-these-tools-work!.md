@@ -14,7 +14,20 @@ you should now see a model of a low resolution trombone.
 
 # Editing your trombone
 
-Now at the left of your screen are a lot of parameters. Units are all in millimeters - sorry inch-based people, you'll have to multiply everything you think of by 2.54. Let's start by changing the easiest parameter first. You can search for parameters by pressing ctrl-f and typing the name (command-f if you're an OS X user like me)
+Now at the left of your screen are a lot of parameters. A parameter for example is:
+```
+bell_wall_thickness = 1.6;
+```
+
+This means the wall thickness of the bell will be 1.6 millimeters. Note the semicolon at the end of this line - if you forget it you will get an error on the next line when previewing.
+
+Note also the file does not contain any units. All numbers are dimensions in millimeters - sorry inch-based people, you'll have to multiply everything you think of by 25.4. 
+
+# First changes: neckpipe, tuning slide and slide receiver
+
+Let's start by changing the easiest parameter first. You can search for parameters by pressing ctrl-f and typing the name (command-f if you're an OS X user like me). 
+
+Set these to what you want first:
 
 neck_pipe_radius - the inner radius (half the diameter) of the neck pipe
 tuning_slide_small_radius - the smallest inner radius (half the diameter) of the tuning slide
@@ -22,15 +35,18 @@ tuning_slide_large_radius - the larges inner radius (half the diameter) of the t
 
 You do not need to define the tubing lengths or wall thicknesses or outer diameters - that's all been set in advance.
 
+If you press the previous button again, you'll see the result in the rightmost window.
 
-But the slide receiver is something else. Measure your slide receiver on the slide you want to use and set:
+You do need to set the correct slide receiver, as the preset one is a Bach 42. Measure your slide receiver on the slide you want to use and set:
 slide_receiver_small_radius
 slide_receiver_large_radius
 slide_receiver_length
 
-If you have a Bach 42 slide, the preset values should work.
+Set them to the measured values of the connector on your slide. You can set clearances later to make these fit.
 
-So, now the bell. It is defined as a number of conic, cylindric parts, and some bell-shaped curves called bessel curves. Look for bell_input paramer. You'll see something like this:
+# Defining a bell shape
+
+So, now the bell. It is defined as a number of conic, cylindric parts, and some bell-shaped curves called bessel curves. Look for the parameter called bell_input. You should see something like this:
 
 ```
 bell_input = [
@@ -43,7 +59,7 @@ bell_input = [
 ];
 ```
 
-Don't touch the first cylinder line - That's the tuning slide receiver and it should be fine as it is!
+Don't touch the first cylinder line - That's the tuning slide receiver and it scaled automatically with the values you set before!
 
 After the first line you can change lines. You have three options:
 
@@ -62,7 +78,7 @@ And a bell-shaped section, called a bessel curve or bessel horn:
 ["BESSEL", upper_radius, lower_radius, flare, length]
 ```
 
-So this means the first example is one cylinder, the tuning slide receiver, one 53.36mm long cone, and four bessel curves. 
+Check the first example again, you know should be able to read and understand this. It is one tuning slide receiver, one 53.36mm long cone, and four bessel curves. 
 
 The bessel curves may seem a bit more complicated, but they aren't that hard. For example, to make a (bit simplistic) 8 inch bell:
 
@@ -76,16 +92,15 @@ bell_input = [
 
 Note that every line but the last ends with a comma, and that in the end there is a semicolon. Keep those there, if you leave one out you'll get an error when previewing or rendering.
 
-So this is a small conical section, followed by a 453.62mm long bessel curve, ending in an 8-inch bell. The bell flare parameter is 0.8.
+So this is a small conical section from 10.53 to 11.05mm radius, followed by a 453.62mm long bessel curve, ending in an 8-inch bell. The bell flare parameter is 0.8.
 
-Also change the parameter called 'steps' at the top of the file to something like 100 to get a bit smoother result.
+Press the preview button again (with the fast forward sign). You should now have an 8-inch bell. If you want a wider flare, increase the flare parameter from 0.8 to a higher value. Less wide flare? Decrease the parameter.
 
-Press the preview button again (with the fast forward sign). You should now have an 8-inch bell. If you want a wider flare, increase the flare parameter from 0.8 to a higher value. Less wide flare? I guess you know what to do :)
-
+Change the parameter called 'steps' at the top of the file to something like 100 to get a bit smoother result. Now press preview again.
 
 # More complicated bells
 
-A real trombone bell apparently can be often approximated by a combination of about 4 or 5 bessel curves. You can play around with them and see the results. You can add many, as in the first example. Keep the sum of the length equal to 453.62 to get a B flat-bell. 
+A real trombone bell apparently can be often approximated by a combination of about 4 or 5 bessel curves. This is like the first example. You can play around with them and see the results immediately. You can add as many curves as you like. Keep the sum of the length of these curves and any conical sections equal to 453.62mm to get a B flat-bell.
 
 You can measure your own trombones to get an idea of the shapes.
 
