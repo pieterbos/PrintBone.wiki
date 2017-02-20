@@ -86,13 +86,13 @@ Check the first example again, you know should be able to read and understand th
 
 The bessel curves may seem a bit more complicated, but they aren't that hard. For example, to make a (bit simplistic) 8 inch bell:
 
-[pre]
+```
 bell_input = [
     ["CYLINDER", tuning_slide_large_receiver_inner_radius, tuning_slide_large_length+tuning_sleeve_extra_length],
     ["CONE", 10.53, 11.05, 53.36],
     ["BESSEL", 11.05, 101.6, 0.8, 453.62]
 ];
-[/pre]
+```
 
 Note that every line but the last ends with a comma, and that in the end there is a semicolon. Keep those there, if you leave one out you'll get an error when previewing or rendering.
 
