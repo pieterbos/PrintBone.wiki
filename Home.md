@@ -5,7 +5,7 @@ Welcome to the PrintBone wiki!
 Creating a trombone bell design of your own is quite easy! This guide assumes no programming knowledge and no OpenSCAD experience.
 
 # Getting up and running
-1. Download https://github.com/pieterbos/PrintBone/releases/download/v0.1/printbone-v0.1.zip. Unzip it somewhere, sometimes also called 'decompress'
+1. Download https://github.com/pieterbos/PrintBone/releases/download/v0.1.1/printbone-v0.1.1.zip. Unzip it somewhere, sometimes also called 'decompress'
 2. Go to http://openscad.org. Click 'downloads'. Scroll down to 'development snapshots' and download the version for your OS
 3. Install openscad and open it
 4. You should see a menu with green buttons. Click the green button 'open'
